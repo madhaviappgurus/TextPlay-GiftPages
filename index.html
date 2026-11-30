@@ -151,7 +151,7 @@
         }
 
         .giftimg-wrap {
-            padding: 30px 0 24px;
+            padding: 50px 0 16px;
         }
 
         .giftbox-img {
@@ -160,7 +160,7 @@
             height: auto;
         }
 
-        .claim-gift .video-card {
+        .claim-gift .card-frame {
             border-radius: 20px;
             display: block;
             position: relative;
@@ -170,14 +170,24 @@
             overflow: hidden;
         }
 
-        .video-card video {
+        .card-frame video,
+        .audio-wrapper .audio-image {
             display: block;
             width: 100%;
             height: auto;
             max-width: 100%;
             object-fit: contain;
         }
-
+        .audio-wrapper audio {
+            width: 100%;
+            display: block;
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            z-index: 2;
+        }
         /* Download app */
         .download-app .headline {
             font-size: 26px;
@@ -191,22 +201,8 @@
         }
 
         .download-app .gift-card-wrap {
-            /* display: flex;
-            align-items: center;
-            gap: 16px;
-            padding: 10px 14px 10px 10px;
-            border-radius: 18px;
-            background: rgba(21, 27, 41, .50);
-            border: 1px solid #2b2b49;
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            max-width: 420px;
-            width: 100%;
-            margin: 40px 0px;
-            vertical-align: middle; */
             display: flex;
             align-items: center;
-            /* justify-content: center; */
             gap: 16px;
             padding: 10px 14px 10px 10px;
             border-radius: 18px;
@@ -219,25 +215,11 @@
             width: 100%;
         }
 
-        .download-app .gift-card {
-            position: relative;
-            /* flex: 0 0 148px;
-            max-width: 148px; */
-            width: 100%;
-            height: 104px;
-            border-radius: 12px;
-            padding: 12px 12px;
-            overflow: hidden;
-            background: linear-gradient(90deg, #FF9F43 0%, #FF5252 100%);
-            box-shadow: 0 8px 20px rgba(255, 79, 79, .35);
-            text-align: left;
-        }
-
         .download-app .gift-card .amount {
-            font-size: 22px;
-            font-weight: 800;
+            font-size: 50px;
+            font-weight: 500;
             line-height: 1;
-            color: #14102a;
+            color: var(--green);
         }
 
         .download-app .gift-card .amount-label {
@@ -247,24 +229,12 @@
             color: #14102a;
         }
 
-        /* .download-app .gift-card .brand-tag {
-            position: absolute;
-            left: 12px;
-            bottom: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        } */
-
         .download-app .gift-card .brand-tag .brand-tag-img {
-            /* width: 100%;
-            max-width: 120ox;
-            height: 14px;
-            object-fit: contain;
-            border-radius: 2px; */
             font-size: 16px;
             line-height: normal;
-            margin: 20px auto 0;
+            margin: 10px auto 0;
+            color: var(--lightgrey);
+            font-weight: 200;
         }
 
         .download-app .gift-card .card-logo {
@@ -276,33 +246,6 @@
             opacity: .85;
             top: 34px;
         }
-
-        /* .download-app .gift-info {
-            min-width: 0;
-            text-align: left;
-        }
-
-        .download-app .gift-info .value {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--green);
-        }
-
-        .download-app .gift-info .type {
-            margin-top: 2px;
-            font-size: 12px;
-            color: var(--lightgrey);
-        }
-
-        .download-app .gift-info .from {
-            margin-top: 18px;
-            font-size: 13px;
-            color: var(--lightgrey);
-        }
-
-        .download-app .gift-info .from .dot {
-            margin: 0 4px;
-        } */
 
         .download-app .btn {
             display: inline-flex;
@@ -346,12 +289,24 @@
     <section class="claim-gift bg-layer d-none">
         <div class="content">
             <div class="inner-layout">
-                <div class="video-card">
+                <div class="card-frame">
+                    <!-- Video -->
                     <video id="giftVideo" controls autoplay loop playsinline>
                         <source
                             src="https://textplayapp-prod.s3.ap-southeast-2.amazonaws.com/uploads/greeting-animation/6ee409a5-fd0d-4d85-b5fe-2405185b88d5.mp4"
                             type="video/mp4">
                     </video>
+                </div>
+
+                <div class="card-frame">
+                    <!-- Audio -->
+                    <div class="audio-wrapper position-relative">
+                        <audio controls>
+                            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                            type="audio/mpeg">
+                        </audio>
+                        <img src="./images/card-image.png" alt="image" class="audio-image">
+                    </div>
                 </div>
             </div>
         </div>
@@ -367,37 +322,19 @@
         </div>
         <div class="content">
             <div class="inner-layout">
-                <div class="giftimg-wrap">
-                    <img src="./images/gift-box.png" alt="gift box" class="giftbox-img">
-                </div>
-                <h1 class="headline mb-0">Your gift is waiting!</h1>
-
-                <div class="gift-card-wrap">
-                    <div class="gift-card">
-                        <div class="amount">$50</div>
-                        <div class="amount-label">Amount</div>
-                        <!-- <div class="brand-tag">
-                            <img src="./images/amazone.svg" class="brand-tag-img">
-                        </div> -->
-                        <div class="brand-tag">
-                            <div class="brand-tag-img">From Michael</div>
-                        </div>
-                        <div class="card-img">
-                            <img src="./images/g-logo.svg" class="card-logo">
-                        </div>
+                <div class="gift-card">
+                    <div class="amount">$100.00</div>
+                    <div class="brand-tag">
+                        <div class="brand-tag-img">From Michael</div>
                     </div>
-
-                    <!-- <div class="gift-info">
-                        <div class="value" id="giftValue">$100.00</div>
-                        <div class="type" id="giftType">Amazon Card</div>
-                        <div class="from">From <span id="giftFrom"> Michael</span><span class="dot">·</span><span
-                                id="giftDate">Jun 12</span></div>
-                    </div> -->
                 </div>
-
                 <div class="middle-content">
-                    <p class="received m-0">Download TextPlay to claim your gift<br>
-                        and start creating your own moments.</p>
+                    <div class="giftimg-wrap">
+                        <img src="./images/gift-box.png" alt="gift box" class="giftbox-img">
+                    </div>
+                    <h1 class="headline mb-2">Your gift is waiting!</h1>
+                    <p class="received m-0">Download TextPlay to claim your gift and start creating your own moments.
+                    </p>
                 </div>
             </div>
 
